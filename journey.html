@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Culiat High School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts & Icons (added from source header so header looks identical) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Oswald:wght@300;400;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ================= GLOBAL (first page) ================= */
+:root{--red:#b00000;}
+body{
+  margin:0;
+  font-family:Inter, Arial, sans-serif;
+  background:#f2f2f2;
+  color:#111;
+}
+
+/* ====== COPIED HEADER STYLES (exact from source) ====== */
+/* small, professional header */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:88px;
+  background:var(--red);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 32px;
+  z-index:1000;
+  box-shadow: none;
+}
+
+/* left logo and right spacer are absolutely positioned so nav stays centered */
+.header-left, .header-right{
+  position:absolute;
+  top:0;
+  height:100%;
+  display:flex;
+  align-items:center;
+}
+.header-left{ left:24px; }
+.header-right{ right:24px; }
+
+.header-left .logo{
+  height:64px;
+  width:auto;
+  display:block;
+  object-fit:contain;
+  border-radius:6px;
+}
+
+/* centered link-style nav
+   Made smaller and more professional (Merriweather, smaller size, tighter spacing) */
+.header-nav{
+  display:flex;
+  gap:28px;                 /* slightly tighter spacing */
+  align-items:center;
+  font-family:Merriweather, serif; /* formal serif */
+  font-size:14px;           /* reduced size as requested */
+  font-weight:600;          /* slightly bold for clarity */
+  letter-spacing:0.6px;     /* subtle letter spacing for a professional feel */
+  text-transform:none;
+}
+.header-nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:6px 4px;
+  transition:opacity .12s ease, transform .10s ease;
+  display:inline-block;
+}
+.header-nav a:focus,
+.header-nav a:hover{
+  opacity:.95;
+  transform:translateY(-1px);
+  text-decoration:underline;
+}
+
+/* ====== COPIED FOOTER STYLES (exact from source) ====== */
+footer{
+  background:#000;
+  color:#fff;
+  padding:54px 0 28px;
+  text-align:center;
+  position:relative;
+  margin-top:48px;
+}
+.footer-seal{
+  width:76px;
+  height:76px;
+  object-fit:cover;
+  display:block;
+  margin:0 auto 18px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.06);
+  background:#fff;
+}
+.footer-copy{
+  color:#fff;
+  font-size:16px;
+  line-height:1.8;
+  margin-bottom:4px;
+}
+.footer-sub{
+  color:#ddd;
+  font-size:13px;
+}
+
+/* responsive tweaks for header (copied) */
+@media(max-width:900px){
+  .header-nav{font-size:13px; gap:18px} /* smaller mobile size */
+  header{height:72px}
+  .header-left .logo{height:50px}
+}
+
+/* ================= ORIGINAL TARGET STYLES (kept unchanged) ================= */
+
+/* ================= TITLE ================= */
+.main-title{
+  margin-top:140px;
+  text-align:center;
+}
+
+.main-title h1{
+  font-size:50px;
+  font-weight:700;
+}
+
+/* subtitle for main title */
+.main-title .subtitle{
+  font-size:18px;
+  color:#b00000;
+  margin-top:8px;
+  font-weight:500;
+}
+
+/* ================= COLLAGE ================= */
+.collage-section{
+  display:flex;
+  justify-content:center;
+  margin:110px 0 160px;
+}
+
+.collage{
+  position:relative;
+  width:1120px;
+  height:560px;
+}
+
+.photo{
+  position:absolute;
+  background:#fff;
+  padding:12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.28);
+  border-radius:4px;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.photo.center{
+  width:260px;
+  height:360px;
+  top:90px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:6;
+}
+
+.photo.left-top{
+  width:230px;
+  height:320px;
+  top:30px;
+  left:40px;
+  transform:rotate(-6deg);
+  z-index:3;
+}
+
+.photo.left-bottom{
+  width:230px;
+  height:320px;
+  bottom:30px;
+  left:160px;
+  transform:rotate(-2deg);
+  z-index:4;
+}
+
+.photo.right-top{
+  width:230px;
+  height:320px;
+  top:30px;
+  right:40px;
+  transform:rotate(6deg);
+  z-index:3;
+}
+
+.photo.right-bottom{
+  width:230px;
+  height:320px;
+  bottom:30px;
+  right:160px;
+  transform:rotate(2deg);
+  z-index:4;
+}
+
+/* ================= RED VIDEO STRIP ================= */
+.video-strip{
+  background:#b00000;
+  padding:90px 0;
+}
+
+.video-strip-inner{
+  width:82%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.video-wrapper{
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 20px 45px rgba(0,0,0,.4);
+}
+
+.video-wrapper video{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.video-text{
+  color:#fff;
+}
+
+.video-text h2{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.video-text p{
+  font-size:18px;
+  line-height:1.8;
+  opacity:.95;
+}
+
+/* ================= TIMELINE HEADER ================= */
+.timeline-header{
+  background:#f2f2f2;
+  padding:90px 0 40px;
+  text-align:center;
+}
+
+.timeline-header h2{
+  font-size:44px;
+  font-weight:700;
+  margin:0;
+  color:#111;
+}
+
+.timeline-header .underline{
+  width:90px;
+  height:4px;
+  background:#b00000;
+  margin:18px auto 0;
+  border-radius:2px;
+}
+
+/* ================= CONVEYOR ================= */
+.conveyor-section {
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  padding: 50px 0;
+}
+
+.conveyor-track {
+  display: flex;
+  width: max-content;
+  animation: conveyorMove 50s linear infinite;
+}
+
+.conveyor-item {
+  width: 420px;
+  height: 270px;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.conveyor-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.conveyor-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0));
+}
+
+.conveyor-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.conveyor-date {
+  font-size: 13px;
+  color: #dddddd;
+  margin-top: 3px;
+}
+
+.conveyor-item:hover {
+  transform: scale(1.07);
+  z-index: 5;
+  filter: brightness(1.15) contrast(1.1) saturate(1.1);
+  box-shadow:
+    0 0 45px rgba(255,255,255,0.6),
+    0 25px 50px rgba(0,0,0,0.35);
+}
+
+@keyframes conveyorMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ========== BELOW: Styles that belong to the inserted second page.
+   They are scoped under .student-journey-root so they don't override global body rules. ========== */
+
+.student-journey-root {
+  /* Use Poppins locally inside the second page sections */
+  font-family: "Poppins", sans-serif;
+  color: initial;
+  background: transparent;
+}
+
+/* Second page variables */
+.student-journey-root :root,
+.student-journey-root {
+  --red-bg: #e31e2f;
+  --maroon: #7a0000;
+  --pill: #c72c3b;
+  box-sizing: border-box;
+}
+
+/* Orientation */
+.student-journey-root .orientation-section {
+  background-color: var(--maroon);
+  width: 100%;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.student-journey-root .orientation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.student-journey-root .orientation-icon {
+  width: 160px;
+  height: 160px;
+  background-color: var(--maroon);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto -35px auto;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.student-journey-root .orientation-icon i {
+  color: #ffffff;
+  font-size: 72px;
+}
+
+.student-journey-root .orientation-text {
+  background-color: #000;
+  border-radius: 40px;
+  padding: 60px 50px 40px;
+  color: #ffffff;
+}
+
+.student-journey-root .orientation-text h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.student-journey-root .orientation-text p {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.95;
+}
+
+.student-journey-root .orientation-images {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 70px;
+  flex-wrap: wrap;
+}
+
+.student-journey-root .image-card {
+  width: 340px;
+  height: 240px;
+  background-color: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-journey-root .image-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.student-journey-root .image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Learning */
+.student-journey-root .learning-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 80px 20px;
+}
+
+.student-journey-root .learning-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.student-journey-root .learning-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 35px;
+}
+
+.student-journey-root .learning-icon {
+  width: 160px;
+  height: 160px;
+  background-color: var(--maroon);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.student-journey-root .learning-icon i {
+  color: #ffffff;
+  font-size: 72px;
+}
+
+.student-journey-root .learning-title {
+  background-color: #000;
+  padding: 40px 60px 40px 100px;
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+  font-size: 34px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  margin-left: -80px;
+}
+
+.student-journey-root .learning-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.student-journey-root .learning-main-image {
+  width: 100%;
+  height: 350px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.student-journey-root .learning-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-journey-root .learning-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #2c2c2c;
+  margin-bottom: 45px;
+}
+
+.student-journey-root .learning-small-images {
+  display: flex;
+  gap: 28px;
+}
+
+.student-journey-root .small-image {
+  width: 240px;
+  height: 155px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-journey-root .small-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.student-journey-root .small-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Creation */
+.student-journey-root .creation-section {
+  background: var(--red-bg);
+  width: 100%;
+  padding: 80px 24px;
+}
+
+.student-journey-root .creation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.student-journey-root .creation-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 35px;
+}
+
+.student-journey-root .creation-icon {
+  width: 160px;
+  height: 160px;
+  background: var(--maroon);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.student-journey-root .creation-icon i {
+  color: #fff;
+  font-size: 72px;
+}
+
+.student-journey-root .creation-title {
+  background: #000;
+  padding: 40px 60px 40px 100px;
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+  font-size: 34px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  margin-left: -80px;
+}
+
+.student-journey-root .creation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.student-journey-root .creation-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.student-journey-root .creation-small-images {
+  display: flex;
+  gap: 28px;
+}
+
+.student-journey-root .small-card {
+  width: 240px;
+  height: 155px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-journey-root .small-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+
+.student-journey-root .small-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-journey-root .creation-main-image {
+  width: 100%;
+  height: 380px;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.student-journey-root .creation-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive for student journey content */
+@media (max-width: 900px) {
+  .student-journey-root .learning-grid,
+  .student-journey-root .creation-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .student-journey-root .learning-header,
+  .student-journey-root .creation-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .student-journey-root .learning-title,
+  .student-journey-root .creation-title {
+    margin-left: 0;
+    margin-top: -20px;
+    border-radius: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .student-journey-root .orientation-images,
+  .student-journey-root .learning-small-images,
+  .student-journey-root .creation-small-images {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .student-journey-root .image-card,
+  .student-journey-root .small-image,
+  .student-journey-root .small-card {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .student-journey-root .learning-icon,
+  .student-journey-root .creation-icon {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .student-journey-root .learning-icon i,
+  .student-journey-root .creation-icon i {
+    font-size: 54px;
+  }
+  
+  .student-journey-root .learning-title,
+  .student-journey-root .creation-title {
+    font-size: 28px;
+    padding: 30px 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== REPLACED HEADER (exact copy from source) ===== -->
+<header>
+  <div class="header-left">
+    <!-- logo image (replace filename if your actual logo filename differs) -->
+    <img src="logo.png" alt="iamtheCODE logo" class="logo">
+  </div>
+
+  <!-- centered clickable nav items (anchors) -->
+  <nav class="header-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="journey.html">Journey</a>
+      <a href="sdg.html">SDG</a>
+      <a href="project.html">Projects</a>
+  </nav>
+
+  <!-- right side intentionally left empty -->
+</header>
+
+<section class="main-title">
+  <h1>Culiat High School's iamtheCODE Journey</h1>
+  <p class="subtitle">A journey of collaboration, teamwork, and empowerment.</p>
+</section>
+
+<section class="collage-section">
+  <div class="collage">
+    <div class="photo left-top"><img src="picture 1.jpg" alt="photo1"></div>
+    <div class="photo left-bottom"><img src="picture 2.jpg" alt="photo2"></div>
+    <div class="photo center"><img src="picture 3.jpg" alt="photo3"></div>
+    <div class="photo right-top"><img src="picture 4.jpg" alt="photo4"></div>
+    <div class="photo right-bottom"><img src="picture 5.jpg" alt="photo5"></div>
+  </div>
+</section>
+
+<section class="video-strip">
+  <div class="video-strip-inner">
+    <div class="video-wrapper">
+      <video src="journey.mp4" controls></video>
+    </div>
+    <div class="video-text">
+      <h2>Our Journey in Action</h2>
+      <p>
+       The IamtheCODE Journey is more than coding—it’s a collective experience of learning, growth, and creativity. Along the way, we have overcome challenges, celebrated achievements, and realized the value of every step. We are deeply thankful to our mentors, peers, and supporters who have encouraged and believed in us. This journey has strengthened not only our skills but also our confidence and passion for technology. Thank you for being part of our story; together, we continue to innovate, create, and inspire.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW TIMELINE HEADER ===== -->
+<section class="timeline-header">
+  <h2>iamtheCODE Timeline</h2>
+  <div class="underline"></div>
+</section>
+
+<section class="conveyor-section">
+  <div class="conveyor-track">
+    <!-- ===== SET A ===== -->
+    <div class="conveyor-item">
+      <img src="registration.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Registration of Members</div>
+        <div class="conveyor-date">February 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="election.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Voting of Officers</div>
+        <div class="conveyor-date">February 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="stage.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Pledge of Commitment</div>
+        <div class="conveyor-date">July 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="1st meeting.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Orientation</div>
+        <div class="conveyor-date">August 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="completing modules.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Completing Modules</div>
+        <div class="conveyor-date">September-November 2025</div>
+      </div>
+    </div>
+
+    <!-- ===== SET B (EXACT DUPLICATE) ===== -->
+    <div class="conveyor-item">
+      <img src="registration.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Registration of Members</div>
+        <div class="conveyor-date">February 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="election.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Voting of Officers</div>
+        <div class="conveyor-date">February 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="stage.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Pledge of Commitment</div>
+        <div class="conveyor-date">June 2021</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="1st meeting.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Orientation</div>
+        <div class="conveyor-date">August 2025</div>
+      </div>
+    </div>
+
+    <div class="conveyor-item">
+      <img src="completing modules.jpg" alt="">
+      <div class="conveyor-overlay">
+        <div class="conveyor-title">Completing Modules</div>
+        <div class="conveyor-date">September-November 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INSERTED SECOND PAGE BELOW THE CONVEYOR (inline, blended) ====== -->
+<div class="student-journey-root">
+  <!-- SECTION 1: ORIENTATION -->
+  <section class="orientation-section">
+    <div class="orientation-container">
+      <div class="orientation-icon">
+        <i class="fa-solid fa-map-location-dot"></i>
+      </div>
+
+      <div class="orientation-text">
+        <h2>Orientation Phase</h2>
+        <p>
+          The orientation session gathered students, and teachers to provide a clear overview of the program. Key objectives, expectations, and timelines were explained, helping all participants gain a well-defined understanding of what lies ahead. 
+        </p>
+      </div>
+
+      <div class="orientation-images">
+        <div class="image-card">
+          <img src="orientation 1.jpg" alt="Orientation Image 1">
+        </div>
+        <div class="image-card">
+          <img src="orientation 2.jpg" alt="Orientation Image 2">
+        </div>
+        <div class="image-card">
+          <img src="1st meeting.jpg" alt="Orientation Image 3">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LEARNING PHASE -->
+  <section class="learning-section">
+    <div class="learning-container">
+      <div class="learning-header">
+        <div class="learning-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="learning-title">
+          Learning Phase
+        </div>
+      </div>
+
+      <div class="learning-grid">
+        <div class="learning-main-image">
+          <img src="learning 1.jpg" alt="Learning Main">
+        </div>
+
+        <div>
+          <div class="learning-text">
+            During the learning phase, participants worked through and completed 12 structured modules designed to build their skills step by step. Each module introduced key concepts and practical exercises, allowing learners to strengthen their understanding through consistent practice. By progressing through all twelve modules, participants developed a solid foundation and gained the confidence needed to move forward in the program.
+          </div>
+
+          <div class="learning-small-images">
+            <div class="small-image">
+              <img src="completing modules.jpg" alt="Learning Small 1">
+            </div>
+            <div class="small-image">
+              <img src="learning 2.jpg" alt="Learning Small 2">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CREATION PHASE -->
+  <section class="creation-section">
+    <div class="creation-container">
+      <div class="creation-header">
+        <div class="creation-icon">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <div class="creation-title">
+          Creation of Website Phase
+        </div>
+      </div>
+
+      <div class="creation-grid">
+        <div>
+          <div class="creation-text">
+            The Creation of Website Phase focused on applying learned concepts to design and build a functional website. Participants translated their knowledge from the completed modules into practical development tasks, including layout structuring, content organization, and basic styling. This phase emphasized hands-on creation, problem-solving, and attention to detail, allowing learners to transform ideas into a working digital output.
+          </div>
+
+          <div class="creation-small-images">
+            <div class="small-card">
+              <img src="creation 1.jpg" alt="Creation small 1">
+            </div>
+            <div class="small-card">
+              <img src="creation 2.jpg" alt="Creation small 2">
+            </div>
+          </div>
+        </div>
+
+        <div class="creation-main-image">
+          <img src="creation 3.jpg" alt="Creation main">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== ADDED FOOTER (exact copy from source) ====== -->
+<footer>
+  <!-- footer seal image - replace filename if your actual seal filename differs -->
+  <img src="culiat.jpg" alt="Culiat High School Seal" class="footer-seal">
+  <div class="footer-copy">© 2026 Culiat High School | iamtheCODE</div>
+</footer>
+
+</body>
+</html>

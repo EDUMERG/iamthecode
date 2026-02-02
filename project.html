@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Culiat High School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Fonts & Icons (shared) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+
+<style>
+/* =========================
+   CULIAT HEADER & FOOTER (scoped)
+   selectors prefixed with .culiat-*
+   ========================= */
+.culiat-header {
+  --culiat-red: #b00000;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 88px;
+  background: var(--culiat-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  z-index: 1100;
+  box-shadow: none;
+}
+
+.culiat-header .header-left,
+.culiat-header .header-right {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.culiat-header .header-left { left: 24px; }
+.culiat-header .header-right { right: 24px; }
+
+.culiat-header .logo {
+  height: 64px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.culiat-header .header-nav{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  font-family: "Merriweather", serif;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.6px;
+  text-transform:none;
+}
+
+.culiat-header .header-nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:6px 4px;
+  transition:opacity .12s ease, transform .10s ease;
+  display:inline-block;
+}
+.culiat-header .header-nav a:focus,
+.culiat-header .header-nav a:hover{
+  opacity:.95;
+  transform:translateY(-1px);
+  text-decoration:underline;
+}
+
+/* small offset so fixed header doesn't conceal top content */
+.site-a, .site-b { padding-top: 110px; }
+
+/* FOOTER */
+.culiat-footer{
+  background:#000;
+  color:#fff;
+  padding:54px 0 28px;
+  text-align:center;
+  position:relative;
+  margin-top:48px;
+}
+.culiat-footer .footer-seal{
+  width:76px;
+  height:76px;
+  object-fit:cover;
+  display:block;
+  margin:0 auto 18px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.06);
+  background:#fff;
+}
+.culiat-footer .footer-copy{
+  color:#fff;
+  font-size:16px;
+  line-height:1.8;
+  margin-bottom:4px;
+}
+
+/* responsive adjustments */
+@media (max-width: 960px) {
+  .culiat-header .header-nav{font-size:13px; gap:18px;}
+  .culiat-header{height:72px;}
+  .culiat-header .logo{height:50px;}
+  .site-a, .site-b { padding-top: 86px; }
+}
+</style>
+
+<!-- =========================
+   Existing combined styles (site-a / site-b)
+   (unchanged from your combined file)
+   ========================= -->
+<style>
+/* =========================
+   SITE A (Our Journey) - Scoped under .site-a
+   ========================= */
+.site-a *{box-sizing:border-box;margin:0;padding:0}
+
+.site-a {
+  font-family:"Poppins", Arial, Helvetica, sans-serif;
+  background:#ffffff;
+  color:#222;
+  --maroon:#7a0000;
+  --black:#000000;
+  --bg-main:#fcfcfc;
+}
+
+.site-a .container{max-width:1200px;margin:0 auto}
+
+/* ================= JOURNEY OVERVIEW ================= */
+.site-a #content-3{
+  width:100%;
+  padding:90px 20px;
+  background:var(--bg-main);
+}
+
+.site-a #content-3 .title-content{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.site-a #content-3 h1{
+  color:var(--maroon);
+  font-size:36px;
+  margin-bottom:16px;
+}
+
+.site-a #content-3 p{
+  max-width:720px;
+  margin:0 auto;
+  font-size:16px;
+  line-height:1.7;
+}
+
+.site-a .icon-content{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+}
+
+.site-a .icon-content .card{
+  background:#ffffff;
+  padding:40px 28px;
+  border-radius:18px;
+  text-align:center;
+}
+
+.site-a .icon-bg{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:var(--maroon);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 18px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
+}
+
+.site-a .icon-bg i{
+  color:#ffffff;
+  font-size:56px;
+}
+
+.site-a .icon-content h3{
+  color:var(--maroon);
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.site-a .icon-content p{
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* ================= ORIENTATION SECTION ================= */
+.site-a .orientation-section{
+  background:var(--maroon);
+  padding:90px 20px;
+  text-align:center;
+}
+
+.site-a .orientation-icon{
+  width:160px;
+  height:160px;
+  background:var(--maroon);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto -35px;
+  z-index:2;
+  position:relative;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+}
+
+.site-a .orientation-icon i{
+  color:#ffffff;
+  font-size:72px;
+}
+
+.site-a .orientation-text{
+  background:var(--black);
+  color:#ffffff;
+  border-radius:40px;
+  padding:70px 50px 45px;
+}
+
+.site-a .orientation-text h2{
+  font-size:36px;
+  font-weight:700;
+}
+
+.site-a .orientation-text p{
+  margin-top:18px;
+  font-size:17px;
+  line-height:1.7;
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+  opacity:0.95;
+}
+
+.site-a .orientation-images{
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  margin-top:70px;
+  flex-wrap:wrap;
+}
+
+.site-a .image-card{
+  width:340px;
+  height:240px;
+  background:#ffffff;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.18);
+}
+
+.site-a .image-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== RESPONSIVE SITE A ===== */
+@media(max-width:900px){
+  .site-a .icon-content{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+  .site-a .orientation-icon{width:120px;height:120px}
+  .site-a .orientation-icon i{font-size:54px}
+  .site-a .orientation-text h2{font-size:28px}
+}
+
+/* =========================
+   SITE B (Free Modules & Learning/Creation) - Scoped under .site-b
+   ========================= */
+.site-b *{ box-sizing:border-box; margin:0; padding:0; }
+
+.site-b {
+  font-family:"Poppins", sans-serif;
+  background:#ffffff;
+  color:#111;
+  --maroon:#7a0000;
+  --red-bg:#e31e2f;
+  --max-width:1200px;
+  --card-radius:12px;
+  --gap:18px;
+
+  --filipino:#b22222;
+  --english:#1e3a8a;
+  --science:#0f9d58;
+  --mil:#6b21a8;
+  --math:#0b69ff;
+  --abstract:#0ea5a4;
+  --humanities:#8b5cf6;
+  --mapeh:#ef4444;
+
+  --muted:#58606b;
+}
+
+/* ================= LEARNING PHASE ================= */
+.site-b .learning-section{
+  width:100%;
+  background:#ffffff;
+  padding:80px 20px;
+}
+
+.site-b .learning-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.site-b .learning-header{
+  display:flex;
+  align-items:center;
+  gap:0;
+  margin-bottom:35px;
+}
+
+.site-b .learning-icon{
+  width:160px;
+  height:160px;
+  background:var(--maroon);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
+  flex-shrink:0;
+  z-index:2;
+}
+
+.site-b .learning-icon i{
+  color:#fff;
+  font-size:72px;
+}
+
+.site-b .learning-title{
+  background:#000;
+  color:#fff;
+  padding:40px 60px 40px 100px;
+  font-size:34px;
+  font-weight:700;
+  border-top-right-radius:40px;
+  border-bottom-right-radius:40px;
+  margin-left:-80px;
+  letter-spacing:0.5px;
+}
+
+.site-b .learning-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+
+.site-b .learning-main-image{
+  width:100%;
+  height:350px;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.site-b .learning-main-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.site-b .learning-text{
+  font-size:17px;
+  line-height:1.8;
+  color:#2c2c2c;
+  margin-bottom:45px;
+}
+
+.site-b .learning-small-images{
+  display:flex;
+  gap:28px;
+}
+
+.site-b .small-image{
+  width:240px;
+  height:155px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,0.1);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-b .small-image:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.18);
+}
+
+.site-b .small-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== LEARNING RESPONSIVE ===== */
+@media(max-width:900px){
+  .site-b .learning-grid{ grid-template-columns:1fr; gap:40px; }
+  .site-b .learning-header{ flex-direction:column; align-items:flex-start; }
+  .site-b .learning-title{ margin-left:0; margin-top:-20px; border-radius:40px; }
+}
+
+@media(max-width:600px){
+  .site-b .learning-small-images{ flex-direction:column; align-items:center; }
+  .site-b .small-image{ width:100%; max-width:400px; }
+  .site-b .learning-icon{ width:120px; height:120px; }
+  .site-b .learning-icon i{ font-size:54px; }
+  .site-b .learning-title{ font-size:28px; padding:30px 40px; }
+}
+
+/* ================= FREE MODULES ================= */
+.site-b .free-modules{
+  background:linear-gradient(180deg,#f6f7fb 0%, #ffffff 100%);
+  padding:60px 18px 80px;
+}
+
+.site-b .wrap{width:100%;max-width:var(--max-width);margin:0 auto;}
+
+.site-b .free-modules header{text-align:center;margin-bottom:20px}
+.site-b .free-modules h1{margin:0;font-size:22px;font-weight:700}
+.site-b .free-modules header p{margin-top:6px;font-size:13px;color:var(--muted)}
+
+.site-b .free-modules-strip{
+  height:5px;
+  width:100%;
+  max-width:260px;
+  margin:10px auto 0;
+  border-radius:3px;
+  background:repeating-linear-gradient(
+    90deg,
+    #2ecc71 0 22px,
+    #e74c3c 22px 44px,
+    #3498db 44px 66px,
+    #f1c40f 66px 88px,
+    #9b59b6 88px 110px
+  );
+}
+
+.site-b .grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--gap);
+}
+
+@media (max-width:1100px){.site-b .grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.site-b .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.site-b .grid{grid-template-columns:1fr}}
+
+.site-b .card{
+  background:#fff;
+  border-radius:var(--card-radius);
+  box-shadow:0 8px 20px rgba(12,20,30,0.06);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.site-b .top{
+  padding:14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  color:#fff;
+}
+
+.site-b .icon-wrap{
+  width:64px;
+  height:64px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+}
+
+.site-b .title{font-weight:700;font-size:15px}
+.site-b .subtitle{font-size:12px;opacity:.95}
+
+.site-b .body{padding:16px}
+.site-b .desc{font-size:14px;color:var(--muted)}
+
+.site-b .modules{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.site-b .module-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+  border-radius:10px;
+  background:rgba(12,20,30,0.03);
+}
+
+.site-b .m-name{font-weight:600;font-size:14px}
+
+.site-b .btn{
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:13px;
+  background:rgba(0,0,0,0.06);
+  color:#000;
+}
+
+.site-b .filipino .top{background:linear-gradient(90deg,var(--filipino),#8b1b1b)}
+.site-b .english .top{background:linear-gradient(90deg,var(--english),#17326d)}
+.site-b .science .top{background:linear-gradient(90deg,var(--science),#0b7a43)}
+.site-b .mil .top{background:linear-gradient(90deg,var(--mil),#54157f)}
+.site-b .math .top{background:linear-gradient(90deg,var(--math),#0649d9)}
+.site-b .abstract .top{background:linear-gradient(90deg,var(--abstract),#0b9b93)}
+.site-b .humanities .top{background:linear-gradient(90deg,var(--humanities),#6f44e6)}
+.site-b .mapeh .top{background:linear-gradient(90deg,var(--mapeh),#d93636)}
+
+/* ================= CREATION PHASE ================= */
+.site-b .creation-section{
+  background:var(--red-bg);
+  width:100%;
+  padding:80px 24px;
+}
+
+.site-b .creation-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.site-b .creation-header{
+  display:flex;
+  align-items:center;
+  gap:0;
+  margin-bottom:35px;
+}
+
+.site-b .creation-icon{
+  width:160px;
+  height:160px;
+  background:var(--maroon);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
+  flex-shrink:0;
+  z-index:2;
+}
+
+.site-b .creation-icon i{
+  color:#fff;
+  font-size:72px;
+}
+
+.site-b .creation-title{
+  background:#000;
+  color:#fff;
+  padding:40px 60px 40px 100px;
+  font-size:34px;
+  font-weight:700;
+  border-top-right-radius:40px;
+  border-bottom-right-radius:40px;
+  margin-left:-80px;
+  letter-spacing:0.5px;
+}
+
+.site-b .creation-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+
+.site-b .creation-text{
+  font-size:17px;
+  line-height:1.8;
+  color:#ffffff;
+  margin-bottom:40px;
+}
+
+.site-b .creation-small-images{
+  display:flex;
+  gap:28px;
+}
+
+.site-b .small-card{
+  width:240px;
+  height:155px;
+  background:#ffffff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,0.15);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-b .small-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.25);
+}
+
+.site-b .small-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.site-b .creation-main-image{
+  width:100%;
+  height:380px;
+  background:#ffffff;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.site-b .creation-main-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== RESPONSIVE SITE B ===== */
+@media(max-width:900px){
+  .site-b .creation-grid{ grid-template-columns:1fr; gap:40px; }
+  .site-b .creation-header{ flex-direction:column; align-items:flex-start; }
+  .site-b .creation-title{ margin-left:0; margin-top:-20px; border-radius:40px; }
+}
+
+@media(max-width:600px){
+  .site-b .creation-small-images{ flex-direction:column; align-items:center; }
+  .site-b .small-card{ width:100%; max-width:400px; }
+  .site-b .creation-icon{ width:120px; height:120px; }
+  .site-b .creation-icon i{ font-size:54px; }
+  .site-b .creation-title{ font-size:28px; padding:30px 40px; }
+}
+
+/* Small utility so each site has spacing from each other when combined */
+.combined-spacer{height:36px; display:block;}
+</style>
+</head>
+
+<body>
+
+<!-- ==============
+     INSERTED: CULIAT HEADER (only header)
+     ============== -->
+<header class="culiat-header" role="banner">
+  <div class="header-left">
+    <img src="logo.png" alt="iamtheCODE logo" class="logo">
+  </div>
+
+  <nav class="header-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="journey.html">Journey</a>
+    <a href="sdg.html">SDG</a>
+    <a href="project.html">Projects</a>
+  </nav>
+</header>
+
+<!-- =========================
+     SITE A Markup (Our Journey)
+     Keep layout unchanged; this block is the first site wrapped in .site-a
+     ========================= -->
+<div class="site-a">
+  <!-- ===== JOURNEY OVERVIEW ===== -->
+  <section id="content-3">
+    <div class="container">
+
+      <div class="title-content">
+        <h1>Our Projects</h1>
+        <p>
+          Our Projects at iamtheCODE empower learners and the community. From our Anti-Bullying Program to free entrance exam reviews and modules, and community mapping initiatives, each project combines learning, service, and real-world impact.
+        </p>
+      </div>
+
+      <div class="icon-content">
+        <div class="card">
+          <div class="icon-bg"><i class="fa-solid fa-shield"></i></div>
+          <h3>Anti Bullying Campaign</h3>
+          <p>The Anti-Bullying Program promotes respect, empathy, and inclusion, helping students stand against bullying and discrimination.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-bg"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Free Review & Modules</h3>
+          <p>iamtheCODE’s Free Modules provide accessible learning resources to help students strengthen their skills and prepare for entrance exams.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-bg"><i class="fa-solid fa-location-dot"></i></div>
+          <h3>Community Mapping</h3>
+          <p>The Culiat High School with iamthecode community brought education closer to everyone through a community mapping initiative, ensuring no learner—regular, balik-aral, ALS enrollee, or transferee—is left behind.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ORIENTATION / ANTI-BULLYING ===== -->
+  <section class="orientation-section">
+    <div class="container">
+
+      <div class="orientation-icon" role="img" aria-label="Anti Bullying Shield Icon">
+        <i class="fa-solid fa-shield"></i>
+      </div>
+
+      <div class="orientation-text">
+        <h2>Anti Bullying Campaign</h2>
+        <p>
+          “The B.A.D. Campaign (‘Bullying and Discrimination — Bad Yan’) encourages students to take a stand against bullying and discrimination. Through iamtheCODE’s participation, the program promotes respect, empathy, and inclusion, inspiring everyone to create a safe and supportive community where kindness and understanding thrive.”
+        </p>
+      </div>
+
+      <div class="orientation-images">
+        <div class="image-card"><img src="bullying 2.jpg" alt="Orientation Image 1"></div>
+        <div class="image-card"><img src="bullying 1.jpg" alt="Orientation Image 2"></div>
+        <div class="image-card"><img src="bullying 3.jpg" alt="Orientation Image 3"></div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<span class="combined-spacer" aria-hidden="true"></span>
+
+<!-- =========================
+     SITE B Markup (Free Modules & Learning/Creation)
+     Keep layout unchanged; this block is the second site wrapped in .site-b
+     ========================= -->
+<div class="site-b">
+  <!-- ===== LEARNING PHASE ===== -->
+  <section class="learning-section">
+    <div class="learning-container">
+
+      <div class="learning-header">
+        <div class="learning-icon" role="img" aria-label="Learning Icon: Graduation Cap">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <div class="learning-title">Free Review & Modules</div>
+      </div>
+
+      <div class="learning-grid">
+        <div class="learning-main-image">
+          <img src="review 1.jpg" alt="Learning Main">
+        </div>
+
+        <div>
+          <div class="learning-text">
+            Our Free Modules give students the tools and guidance they need to learn at their own pace. From core subjects to exam preparation, these resources help learners build knowledge, confidence, and readiness for future opportunities.
+          </div>
+
+          <div class="learning-small-images">
+            <div class="small-image">
+              <img src="review 2.jpg" alt="Learning Small 1">
+            </div>
+            <div class="small-image">
+              <img src="review 3.jpg" alt="Learning Small 2">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FREE MODULES ===== -->
+  <section class="free-modules">
+    <div class="wrap">
+
+      <header>
+        <h1>Free Modules By iamtheCODE</h1>
+        <div class="free-modules-strip"></div>
+        <p>Modules listed below — click Download to get the file.</p>
+      </header>
+
+      <main class="grid">
+
+      <!-- FILIPINO -->
+      <article class="card filipino">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-book-open"></i></div>
+          <div>
+            <div class="title">Filipino</div>
+            <div class="subtitle">Wika at Panitikan</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">FILIPINO REVIEW FOR ENTRANCE EXAM</div>
+              <a class="btn" href="Modules/FILIPINO REVIEW FOR ENTRANCE EXAMINATION.pptx" download>Download</a>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- ENGLISH -->
+      <article class="card english">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-pen"></i></div>
+          <div>
+            <div class="title">English</div>
+            <div class="subtitle">Language & Literature</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">ENGLISH REVIEW FOR ENTRANCE EXAM</div>
+              <a class="btn" href="Modules/ENGLISH NAT Review.pdf" download>Download</a>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- SCIENCE -->
+      <article class="card science">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <div class="title">Science</div>
+            <div class="subtitle">Biology • Chemistry • Physics • Earth and Space</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">CHEMISTY REVIEW</div>
+              <a class="btn" href="Modules/CHEMISTRY REVIEW.pptx" download>Download</a>
+            </div>
+            <div class="module-row">
+              <div class="m-name">EARTH & SPACE REVIEW</div>
+              <a class="btn" href="Modules/EARTH & SPACE REVIEW.pptx" download>Download</a>
+            </div>
+            <div class="module-row">
+              <div class="m-name">PHYSICS REVIEW</div>
+              <a class="btn" href="Modules/Physics_Entrance_Test_Review-copy.pptx" download>Download</a>
+            </div>
+            <div class="module-row">
+              <div class="m-name">BIOLOGY REVIEW</div>
+              <a class="btn" href="Modules/REVIEW-BIOLOGY.pptx" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MIL -->
+      <article class="card mil">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-newspaper"></i></div>
+          <div>
+            <div class="title">MIL</div>
+            <div class="subtitle">Media & Information Literacy</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">INTRODUCTION TO MIL</div>
+              <a class="btn" href="Modules/1. Introduction to MIL (Part 2)-2025.pptx" download>Download</a>
+            </div>
+            <div class="module-row">
+              <div class="m-name">MIL SAMPLE QUESTION </div>
+              <a class="btn" href="Modules/MIL REVIEW GELIE BAYABAY.pptx" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MATH -->
+      <article class="card math">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-calculator"></i></div>
+          <div>
+            <div class="title">Math</div>
+            <div class="subtitle">Problem Solving</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">BUSINESS MATH ENTRANCE EXAM REVIEW</div>
+              <a class="btn" href="Modules/College Entrance Exam Reviewer - Math - Sir JB.pptx" download>Download</a>
+            </div>
+            <div class="module-row">
+              <div class="m-name">MATH ENTRANCE EXAM REVIEW</div>
+              <a class="btn" href="Modules/MATHEMATICS REVIEW SESSION FOR COLLEGE ENTRANCE EXAMINATIONS.pptx" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABSTRACT -->
+      <article class="card abstract">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-brain"></i></div>
+          <div>
+            <div class="title">Abstract</div>
+            <div class="subtitle">Critical Thinking</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">SAMPLE QUESTION</div>
+              <a class="btn" href="Modules/ABSTRACT-REASONING.pptx" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- HUMANITIES -->
+      <article class="card humanities">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-landmark"></i></div>
+          <div>
+            <div class="title">Humanities</div>
+            <div class="subtitle">History & Culture</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">INTRODUCTION TO HUMANITIES</div>
+              <a class="btn" href="Modules/HUMANITIES - NAT - REVIEWER.pdf" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MAPEH -->
+      <article class="card mapeh">
+        <div class="top">
+          <div class="icon-wrap"><i class="fa-solid fa-music"></i></div>
+          <div>
+            <div class="title">MAPEH</div>
+            <div class="subtitle">Music • Arts • PE • Health</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="desc">ENTRANCE EXAM REVIEW</div>
+          <div class="modules">
+            <div class="module-row">
+              <div class="m-name">SPORTS AND MANAGEMENT REVIEW</div>
+              <a class="btn" href="Modules/Sports Management and Recreation Reviewer for NAT G12.pptx" download>Download</a>
+            </div>
+            <div class="module-row">
+              <div class="m-name">MAPEH SAMPLE QUESTION</div>
+              <a class="btn" href="Modules/MAPEH NAT.pptx" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- ===== CREATION PHASE ===== -->
+  <section class="creation-section">
+    <div class="creation-container">
+
+      <div class="creation-header">
+        <div class="creation-icon" role="img" aria-label="Creation Icon: Laptop Code">
+          <!-- Free FA icon for creation -->
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div class="creation-title">Community Mapping</div>
+      </div>
+
+      <div class="creation-grid">
+        <div>
+          <div class="creation-text">
+            Culiat High School reached out to the Muslim Compound community through a mapping initiative to promote early enrollment and ensure all learners—including balik-aral students, ALS enrollees, and transferees—have access to education, with support from school staff and SHS students, emphasizing connection, awareness, and inclusivity.
+          </div>
+
+          <div class="creation-small-images">
+            <div class="small-card">
+              <img src="mapping 2.jpg" alt="Creation small 1">
+            </div>
+            <div class="small-card">
+              <img src="mapping 3.jpg" alt="Creation small 2">
+            </div>
+          </div>
+        </div>
+
+        <div class="creation-main-image">
+          <img src="mapping 1.jpg" alt="Creation main">
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ==============
+     INSERTED: CULIAT FOOTER (only footer)
+     ============== -->
+<footer class="culiat-footer" role="contentinfo">
+  <img src="culiat.jpg" alt="Culiat High School Seal" class="footer-seal">
+  <div class="footer-copy">© 2026 Culiat High School | iamtheCODE</div>
+</footer>
+
+</body>
+</html>
